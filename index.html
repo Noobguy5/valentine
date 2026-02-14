@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Something Special For You 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Nunito:wght@400;700&family=Shrikhand&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Nunito',sans-serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    overflow:hidden;
+    background:linear-gradient(135deg,#e78ca6,#fbc2eb,#f6d365);
+    color:white;
+}
+
+/* Floating heart */
+.heart{
+    font-size:60px;
+    animation:beat 1.5s infinite;
+}
+@keyframes beat{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.25);}
+}
+
+/* Fade up animation */
+.fade{
+    animation:fadeUp 1.5s ease forwards;
+}
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(25px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* Button style */
+button{
+    margin-top:25px;
+    padding:15px 40px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    color:white;
+    font-weight:bold;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+button:hover{
+    transform:scale(1.1);
+}
+
+/* Falling petals */
+.petal{
+    position:absolute;
+    top:-40px;
+    font-size:18px;
+    animation:fall linear infinite;
+}
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="fade">
+    <div class="heart">💖</div>
+
+    <p style="font-family:Caveat;font-size:28px;margin-top:20px;">
+        <span id="typing"></span>
+    </p>
+
+    <h1 style="font-family:Shrikhand;font-size:42px;margin:20px 0;">
+        Will You Be My Valentine? 💘
+    </h1>
+
+    <p>A little reminder of what this day feels like with you.</p>
+
+    <button onclick="window.location.href='page2.html'">
+        Open This 💖
+    </button>
+
+    <p style="margin-top:40px;font-size:14px;opacity:0.8;">
+        Made with warmth, care, and genuine feelings 🤍
+    </p>
+</div>
+
+<script>
+
+/* Typing animation */
+const text = "Hey, something special is waiting for you…";
+let i = 0;
+function type(){
+    if(i < text.length){
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(type, 40);
+    }
+}
+type();
+
+/* Falling petals */
+function createPetal(){
+    const petal = document.createElement("div");
+    petal.classList.add("petal");
+    petal.innerHTML = "🌸";
+    petal.style.left = Math.random()*100 + "vw";
+    petal.style.animationDuration = 5 + Math.random()*5 + "s";
+    petal.style.opacity = Math.random();
+    document.body.appendChild(petal);
+    setTimeout(()=>{petal.remove();},10000);
+}
+setInterval(createPetal,400);
+
+</script>
+
+</body>
+</html>

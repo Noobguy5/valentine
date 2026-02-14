@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love 💖</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Caveat:wght@600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+font-family:'Nunito',sans-serif;
+background:linear-gradient(135deg,#ff9a9e,#fecfef,#ffecd2);
+overflow-x:hidden;
+}
+.font-display{font-family:'Shrikhand',cursive;}
+.font-hand{font-family:'Caveat',cursive;}
+
+/* Glass Navbar */
+nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:center;
+gap:35px;
+padding:18px;
+background:rgba(255,255,255,0.6);
+backdrop-filter:blur(15px);
+z-index:1000;
+}
+nav a{
+text-decoration:none;
+color:#e91e63;
+font-weight:600;
+}
+nav a.active{
+border-bottom:3px solid #e91e63;
+}
+
+/* Sections */
+section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:120px 20px;
+text-align:center;
+}
+
+/* Envelope */
+.envelope-wrapper{
+position:relative;
+width:320px;
+height:220px;
+cursor:pointer;
+}
+.envelope-body{
+background:#f48fb1;
+width:100%;
+height:100%;
+border-radius:20px;
+box-shadow:0 25px 50px rgba(0,0,0,0.2);
+position:relative;
+overflow:hidden;
+}
+.envelope-flap{
+position:absolute;
+top:0;
+left:0;
+right:0;
+height:120px;
+background:#ec407a;
+clip-path:polygon(0 0,100% 0,50% 100%);
+transition:transform 0.7s ease;
+z-index:5;
+}
+.letter-card{
+position:absolute;
+left:50%;
+transform:translateX(-50%);
+bottom:10px;
+width:260px;
+background:white;
+border-radius:15px;
+padding:20px;
+opacity:0;
+transition:all 0.8s ease;
+box-shadow:0 20px 40px rgba(0,0,0,0.25);
+z-index:1;
+}
+
+/* Memory Flip */
+.memory-grid{
+display:grid;
+grid-template-columns:repeat(4,90px);
+gap:15px;
+}
+.memory-card{
+width:90px;
+height:90px;
+perspective:1000px;
+}
+.memory-inner{
+width:100%;
+height:100%;
+position:relative;
+transition:transform 0.6s;
+transform-style:preserve-3d;
+}
+.memory-card.flipped .memory-inner{
+transform:rotateY(180deg);
+}
+.memory-front,.memory-back{
+position:absolute;
+width:100%;
+height:100%;
+backface-visibility:hidden;
+border-radius:15px;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:28px;
+}
+.memory-front{
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+color:white;
+}
+.memory-back{
+background:white;
+transform:rotateY(180deg);
+}
+
+/* Moments Flip */
+.flip-card{
+width:280px;
+height:350px;
+perspective:1000px;
+}
+.flip-inner{
+width:100%;
+height:100%;
+transition:transform 0.7s;
+transform-style:preserve-3d;
+position:relative;
+}
+.flip-card.flip .flip-inner{
+transform:rotateY(180deg);
+}
+.flip-front,.flip-back{
+position:absolute;
+width:100%;
+height:100%;
+backface-visibility:hidden;
+border-radius:20px;
+overflow:hidden;
+}
+.flip-front{
+background:linear-gradient(135deg,#ff9a9e,#fecfef);
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+font-weight:bold;
+}
+.flip-back{
+transform:rotateY(180deg);
+}
+.flip-back img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* Petals */
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+z-index:0;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="petals"></canvas>
+
+<nav>
+<a href="#letter">Letter</a>
+<a href="#songs">Songs</a>
+<a href="#game">Game</a>
+<a href="#moments">Moments</a>
+<a href="#why">Why Special</a>
+<a href="#final">Final Note</a>
+</nav>
+
+<!-- LETTER -->
+<section id="letter">
+<h2 class="font-display text-4xl text-pink-600 mb-2">💌 A Valentine Note</h2>
+<p class="font-hand text-xl text-pink-400 mb-8">Just because today feels right</p>
+
+<div class="envelope-wrapper" onclick="toggleEnvelope()">
+<div id="letterCard" class="letter-card text-sm text-gray-600">
+<p class="text-pink-500 font-semibold mb-2">Hey my love,</p>
+<p>You walked into my life so quietly,</p>
+<p>but somehow changed everything.</p>
+<p>You make ordinary days feel magical,</p>
+<p>and heavy moments feel lighter.</p>
+<p>Being around you feels calm and real.</p>
+<p>I don’t know where this path leads,</p>
+<p>but I’m grateful to walk it with you.</p>
+</div>
+
+<div class="envelope-body">
+<div id="flap" class="envelope-flap"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="bg-white/80 px-3 py-2 rounded-lg shadow">💖</div>
+</div>
+<p class="absolute bottom-4 w-full text-white italic">Click to open</p>
+</div>
+</div>
+</section>
+
+<!-- SONGS -->
+<section id="songs">
+<h2 class="font-display text-4xl text-pink-600 mb-8">Songs For You 🎵</h2>
+
+<div class="space-y-8 w-full max-w-xl">
+<div class="bg-white/70 backdrop-blur-md p-6 rounded-2xl shadow-xl">
+<h3 class="text-pink-600 font-bold">Meri Mehbooba</h3>
+<video controls class="w-full mt-4 rounded-xl">
+<source src="merimehbooba.mp4" type="video/mp4">
+</video>
+</div>
+
+<div class="bg-white/70 backdrop-blur-md p-6 rounded-2xl shadow-xl">
+<h3 class="text-pink-600 font-bold">Wanna Be Yours</h3>
+<video controls class="w-full mt-4 rounded-xl">
+<source src="wannabeyours.mp4" type="video/mp4">
+</video>
+</div>
+
+<div class="bg-white/70 backdrop-blur-md p-6 rounded-2xl shadow-xl">
+<h3 class="text-pink-600 font-bold">Janam Janam</h3>
+<video controls class="w-full mt-4 rounded-xl">
+<source src="janamjanam.mp4" type="video/mp4">
+</video>
+</div>
+</div>
+</section>
+
+<!-- MEMORY -->
+<section id="game">
+<h2 class="font-display text-4xl text-pink-600 mb-8">Memory Match 💘</h2>
+<div id="memoryGrid" class="memory-grid"></div>
+</section>
+
+<!-- MOMENTS -->
+<section id="moments">
+<h2 class="font-display text-4xl text-pink-600 mb-8">Moments 📸</h2>
+<div class="grid md:grid-cols-3 gap-8">
+<div class="flip-card" onclick="this.classList.toggle('flip')">
+<div class="flip-inner">
+<div class="flip-front">Tap to Reveal</div>
+<div class="flip-back"><img src="moment1.jpg"></div>
+</div>
+</div>
+
+<div class="flip-card" onclick="this.classList.toggle('flip')">
+<div class="flip-inner">
+<div class="flip-front">Tap to Reveal</div>
+<div class="flip-back"><img src="moment2.jpg"></div>
+</div>
+</div>
+
+<div class="flip-card" onclick="this.classList.toggle('flip')">
+<div class="flip-inner">
+<div class="flip-front">Tap to Reveal</div>
+<div class="flip-back"><img src="moment3.jpg"></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+<h2 class="font-display text-4xl text-pink-600 mb-8">Why You Matter 💗</h2>
+<div class="grid md:grid-cols-3 gap-6 max-w-4xl">
+<div class="bg-white/70 backdrop-blur-md p-6 rounded-2xl shadow-xl">💖 Your genuine heart</div>
+<div class="bg-white/70 backdrop-blur-md p-6 rounded-2xl shadow-xl">🌸 Your calm presence</div>
+<div class="bg-white/70 backdrop-blur-md p-6 rounded-2xl shadow-xl">✨ The way you listen</div>
+</div>
+</section>
+
+<!-- FINAL -->
+<section id="final">
+<h2 class="font-display text-4xl text-pink-600 mb-6">Final Note 💌</h2>
+<p class="font-hand text-2xl text-pink-500">
+Whatever comes next, I’m grateful for you.
+Always yours ❤️
+</p>
+</section>
+
+<script>
+
+/* Envelope */
+let opened=false;
+function toggleEnvelope(){
+const flap=document.getElementById("flap");
+const letter=document.getElementById("letterCard");
+if(!opened){
+flap.style.transform="translateY(-130px)";
+letter.style.opacity="1";
+letter.style.bottom="150px";
+opened=true;
+}else{
+flap.style.transform="translateY(0)";
+letter.style.opacity="0";
+letter.style.bottom="10px";
+opened=false;
+}
+}
+
+/* Memory */
+const emojis=["💖","🌸","💘","💗","💞","💕"];
+let cards=[...emojis,...emojis].sort(()=>0.5-Math.random());
+let grid=document.getElementById("memoryGrid");
+let first=null;
+
+cards.forEach(emoji=>{
+let card=document.createElement("div");
+card.className="memory-card";
+card.innerHTML=`
+<div class="memory-inner">
+<div class="memory-front">?</div>
+<div class="memory-back">${emoji}</div>
+</div>`;
+card.onclick=function(){
+if(card.classList.contains("flipped")) return;
+card.classList.add("flipped");
+if(!first){first={emoji,card};}
+else{
+if(first.emoji!==emoji){
+setTimeout(()=>{
+card.classList.remove("flipped");
+first.card.classList.remove("flipped");
+first=null;
+},700);
+}else{first=null;}
+}
+};
+grid.appendChild(card);
+});
+
+/* Petals */
+const canvas=document.getElementById("petals");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+let petals=[];
+for(let i=0;i<40;i++){
+petals.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*4+2});
+}
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+petals.forEach(p=>{
+ctx.beginPath();
+ctx.fillStyle="rgba(255,105,180,0.4)";
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fill();
+p.y+=0.7;
+if(p.y>canvas.height)p.y=0;
+});
+requestAnimationFrame(draw);
+}
+draw();
+
+/* Active nav */
+const sections=document.querySelectorAll("section");
+const navLinks=document.querySelectorAll("nav a");
+window.addEventListener("scroll",()=>{
+let current="";
+sections.forEach(sec=>{
+const top=sec.offsetTop-150;
+if(pageYOffset>=top){current=sec.id;}
+});
+navLinks.forEach(a=>{
+a.classList.remove("active");
+if(a.getAttribute("href")==="#"+current){
+a.classList.add("active");
+}
+});
+});
+</script>
+
+</body>
+</html>
